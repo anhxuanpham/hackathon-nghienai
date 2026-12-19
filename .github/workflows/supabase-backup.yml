@@ -1,0 +1,38 @@
+name: Daily Supabase Backup (14-day retention)
+
+on:
+  schedule:
+    # Chạy lúc 03:00 sáng giờ Việt Nam (20:00 UTC)
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+
+jobs:
+  backup:
+    name: Dump Supabase Postgres Database
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Dump database (schema + data)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "SUPABASE_DB_URL secret chưa được cấu hình; bỏ qua backup."
+            exit 0
+          fi
+          DATE=$(date -u +"%Y-%m-%d_%H%M")
+          mkdir -p backups
+          pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges --format=custom --file="backups/hqt_db_${DATE}.dump"
+          ls -lh backups/
+
+      - name: Upload backup artifact (keep 14 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-db-backup-${{ github.run_id }}
+          path: backups/*.dump
+          retention-days: 14
+          if-no-files-found: ignore

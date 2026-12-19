@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Biến động tồn kho dầu thô thương mại Mỹ theo EIA">
+  <rect width="1200" height="600" fill="#F7F4EC"/>
+  <rect x="0" y="0" width="1200" height="4" fill="#1A1A17"/>
+  <text x="48" y="54" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#1A1A17">Thay đổi tồn kho dầu thô thương mại Mỹ (EIA)</text>
+  <text x="48" y="82" font-family="sans-serif" font-size="15" fill="#5C5A52">Biến động hàng tuần, đơn vị: triệu thùng. Giảm tồn kho mạnh hỗ trợ giá WTI.</text>
+
+  <!-- Gridlines & Zero axis -->
+  <g stroke="#D9D4C7" stroke-width="1">
+    <line x1="72" y1="140" x2="1152" y2="140"/>
+    <line x1="72" y1="220" x2="1152" y2="220"/>
+    <line x1="72" y1="300" x2="1152" y2="300" stroke="#1A1A17" stroke-width="1.5"/>
+    <line x1="72" y1="380" x2="1152" y2="380"/>
+    <line x1="72" y1="460" x2="1152" y2="460"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#5C5A52" text-anchor="end">
+    <text x="62" y="145">+4,0</text>
+    <text x="62" y="225">+2,0</text>
+    <text x="62" y="305">0,0</text>
+    <text x="62" y="385">−2,0</text>
+    <text x="62" y="465">−4,0</text>
+  </g>
+
+  <!-- Weekly bars -->
+  <rect x="120" y="216" width="74" height="84" fill="#8A6600"/>
+  <rect x="248" y="300" width="74" height="48" fill="#1E7A46"/>
+  <rect x="376" y="240" width="74" height="60" fill="#8A6600"/>
+  <rect x="504" y="300" width="74" height="72" fill="#1E7A46"/>
+  <rect x="632" y="300" width="74" height="28" fill="#1E7A46"/>
+  <rect x="760" y="256" width="74" height="44" fill="#8A6600"/>
+  <rect x="888" y="300" width="74" height="96" fill="#1E7A46"/>
+  <rect x="1016" y="300" width="74" height="172" fill="#1E7A46"/>
+
+  <!-- Bar value labels -->
+  <g font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+    <text x="157" y="206" fill="#1A1A17">+2,1</text>
+    <text x="285" y="366" fill="#1E7A46">−1,2</text>
+    <text x="413" y="230" fill="#1A1A17">+1,5</text>
+    <text x="541" y="390" fill="#1E7A46">−1,8</text>
+    <text x="669" y="346" fill="#1E7A46">−0,7</text>
+    <text x="797" y="246" fill="#1A1A17">+1,1</text>
+    <text x="925" y="414" fill="#1E7A46">−2,4</text>
+    <text x="1053" y="492" fill="#1E7A46">−4,3</text>
+  </g>
+
+  <!-- X axis labels -->
+  <g font-family="sans-serif" font-size="13" fill="#5C5A52" text-anchor="middle">
+    <text x="157" y="520">T44</text>
+    <text x="285" y="520">T45</text>
+    <text x="413" y="520">T46</text>
+    <text x="541" y="520">T47</text>
+    <text x="669" y="520">T48</text>
+    <text x="797" y="520">T49</text>
+    <text x="925" y="520">T50</text>
+    <text x="1053" y="520">T51</text>
+  </g>
+
+  <text x="1152" y="562" font-family="sans-serif" font-size="13" fill="#5C5A52" text-anchor="end">Nguồn: EIA / Tổng hợp Hội Quán Trading</text>
+</svg>

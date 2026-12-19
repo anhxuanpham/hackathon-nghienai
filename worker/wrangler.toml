@@ -1,0 +1,24 @@
+name = "hqt-mcp-worker"
+main = "src/index.ts"
+compatibility_date = "2026-01-15"
+compatibility_flags = ["nodejs_compat"]
+
+# Sử dụng 3/5 cron triggers trong hạn mức Cloudflare Workers Free:
+# 1. Mỗi 5 phút: gọi các MCP tool đến hạn, lưu snapshot (và giữ Supabase free luôn hoạt động), xuất bản bài hẹn giờ
+# 2. Mỗi 6 giờ: đồng bộ tools/list, kiểm tra thay đổi schema_hash
+# 3. Mỗi ngày 02:00 UTC: dọn log & snapshot cũ hơn 7 ngày (giữ bản mới nhất)
+[triggers]
+crons = [
+  "*/5 * * * *",
+  "0 */6 * * *",
+  "0 2 * * *"
+]
+
+# Các biến nhạy cảm PHẢI nạp bằng `wrangler secret put`:
+#   wrangler secret put HQT_MCP_URL
+#   wrangler secret put SUPABASE_URL
+#   wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+#   wrangler secret put WORKER_TRIGGER_SECRET
+#   wrangler secret put ALERT_TELEGRAM_BOT_TOKEN   (tùy chọn)
+#   wrangler secret put ALERT_TELEGRAM_CHAT_ID     (tùy chọn)
+#   wrangler secret put ALERT_WEBHOOK_URL          (tùy chọn)

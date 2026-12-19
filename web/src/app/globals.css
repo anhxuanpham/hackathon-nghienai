@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/*
+ * Design Tokens — Hội Quán Trading (Bản tin Hàng hóa Phái sinh)
+ * Chuẩn báo chí tài chính (FT / Reuters / The Economist / CafeF):
+ * - Nền giấy ấm (#F7F4EC), chữ mực (#1A1A17), đường kẻ mảnh 1px (#D9D4C7)
+ * - Không gradient, không đổ bóng, không bo góc lớn (0-2px), không hiệu ứng cuộn
+ * - Xanh/đỏ CHỈ dùng cho biến động giá, luôn kèm ▲/+ và ▼/−
+ */
+:root {
+  --paper: #F7F4EC;
+  --paper-alt: #EFECE1;
+  --ink: #1A1A17;
+  --ink-2: #5C5A52;
+  --rule: #D9D4C7;
+  --rule-strong: #1A1A17;
+  --accent: #8A6600;
+  --up: #1E7A46;
+  --down: #B3261E;
+
+  --text-xs: 14px;
+  --text-sm: 16px;
+  --text-body: 18px;
+  --text-lg: 22px;
+  --text-xl: 30px;
+  --text-2xl: 44px;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-up: var(--up);
+  --color-down: var(--down);
+
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-be-vietnam), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* Focus rõ cho điều hướng bàn phím */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Quy chuẩn đường kẻ báo chí */
+.editorial-rule {
+  border-color: var(--rule);
+}
+
+.editorial-double-rule {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  height: 5px;
+}
+
+/* Chữ số thẳng hàng cho giá, khối lượng, thời gian */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kicker chuyên mục */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Thân bài tối đa ~70 ký tự mỗi dòng, cỡ 18px */
+.article-prose {
+  max-width: 68ch;
+  font-size: 18px;
+  line-height: 1.72;
+  color: var(--ink);
+}
+
+.article-prose p {
+  margin: 0 0 1.25rem;
+}
+
+.article-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 2.25rem 0 0.85rem;
+  color: var(--ink);
+}
+
+.article-prose h3 {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 600;
+  margin: 1.75rem 0 0.65rem;
+  color: var(--ink);
+}
+
+.article-prose blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 2px solid var(--accent);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.4rem;
+}
+
+.article-prose li {
+  margin-bottom: 0.45rem;
+}
+
+/* Kiểu title hai nhịp theo mẫu #s1: Newsreader đứng (400) + nghiêng màu nhấn (500) */
+.masthead-title {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5.2vw, 68px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.004em;
+  word-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.masthead-title-mark {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Link hover: chỉ gạch dưới, không animation phô trương */
+a.headline-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.headline-link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.price-up {
+  color: var(--up);
+  font-variant-numeric: tabular-nums;
+}
+
+.price-down {
+  color: var(--down);
+  font-variant-numeric: tabular-nums;
+}

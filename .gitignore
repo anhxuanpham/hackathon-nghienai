@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Next.js
+web/.next/
+web/out/
+web/build/
+
+# Worker
+worker/.wrangler/
+worker/dist/
+
+# Environment & secrets (NEVER commit secrets or HQT_MCP_URL)
+.env
+.env.local
+.env.*.local
+.dev.vars
+worker/.dev.vars
+
+# Misc
+.DS_Store
+*.log
+npm-debug.log*
+bun.lockb
+coverage/

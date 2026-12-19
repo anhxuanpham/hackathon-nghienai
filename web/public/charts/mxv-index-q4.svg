@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Biểu đồ chỉ số MXV-Index quý IV/2026">
+  <rect width="1200" height="600" fill="#F7F4EC"/>
+  <rect x="0" y="0" width="1200" height="4" fill="#1A1A17"/>
+  <text x="48" y="54" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#1A1A17">Chỉ số MXV-Index — 12 tuần cuối năm 2026</text>
+  <text x="48" y="82" font-family="sans-serif" font-size="15" fill="#5C5A52">Điểm đóng cửa tuần (đường liền) và đường trung bình 50 phiên (đường đứt nét). Đơn vị: điểm.</text>
+
+  <!-- Gridlines -->
+  <g stroke="#D9D4C7" stroke-width="1">
+    <line x1="72" y1="130" x2="1152" y2="130"/>
+    <line x1="72" y1="215" x2="1152" y2="215"/>
+    <line x1="72" y1="300" x2="1152" y2="300"/>
+    <line x1="72" y1="385" x2="1152" y2="385"/>
+    <line x1="72" y1="470" x2="1152" y2="470" stroke="#1A1A17" stroke-width="1.5"/>
+  </g>
+
+  <!-- Y axis labels -->
+  <g font-family="sans-serif" font-size="14" fill="#5C5A52" text-anchor="end">
+    <text x="62" y="135">2.300</text>
+    <text x="62" y="220">2.260</text>
+    <text x="62" y="305">2.220</text>
+    <text x="62" y="390">2.180</text>
+    <text x="62" y="475">2.140</text>
+  </g>
+
+  <!-- 50-session MA dashed -->
+  <polyline fill="none" stroke="#8A6600" stroke-width="2" stroke-dasharray="6,6"
+    points="90,395 186,385 282,368 378,354 474,348 570,330 666,318 762,306 858,295 954,284 1050,270 1130,256"/>
+
+  <!-- MXV-Index actual line -->
+  <polyline fill="none" stroke="#1A1A17" stroke-width="3"
+    points="90,408 186,374 282,390 378,332 474,352 570,298 666,315 762,276 858,288 954,244 1050,236 1130,206"/>
+
+  <!-- Highlight last point -->
+  <circle cx="1130" cy="206" r="5" fill="#1E7A46"/>
+  <rect x="978" y="160" width="166" height="32" fill="#EFECE1" stroke="#D9D4C7"/>
+  <text x="1061" y="181" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E7A46" text-anchor="middle">2.264,18 (+0,82%)</text>
+
+  <!-- X axis labels -->
+  <g font-family="sans-serif" font-size="13" fill="#5C5A52" text-anchor="middle">
+    <text x="90" y="502">02/10</text>
+    <text x="282" y="502">16/10</text>
+    <text x="474" y="502">30/10</text>
+    <text x="666" y="502">13/11</text>
+    <text x="858" y="502">27/11</text>
+    <text x="1050" y="502">11/12</text>
+    <text x="1130" y="502">19/12</text>
+  </g>
+
+  <!-- Legend & footer -->
+  <line x1="48" y1="544" x2="80" y2="544" stroke="#1A1A17" stroke-width="3"/>
+  <text x="90" y="549" font-family="sans-serif" font-size="14" fill="#1A1A17">MXV-Index</text>
+  <line x1="205" y1="544" x2="237" y2="544" stroke="#8A6600" stroke-width="2" stroke-dasharray="6,6"/>
+  <text x="247" y="549" font-family="sans-serif" font-size="14" fill="#5C5A52">Trung bình 50 phiên</text>
+  <text x="1152" y="549" font-family="sans-serif" font-size="13" fill="#5C5A52" text-anchor="end">Nguồn: MXV / Đồ họa Hội Quán Trading</text>
+</svg>
