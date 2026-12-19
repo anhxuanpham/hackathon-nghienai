@@ -16,7 +16,15 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 text-[14px]">
           <div className="md:col-span-5">
             <div className="font-serif text-[22px] font-bold text-ink">Hội Quán Trading</div>
-            <p className="mt-2 text-ink-2 leading-relaxed max-w-[44ch]">
+            <div className="mt-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logos/mexc-nghienai.png"
+                alt="MEXC Foundation × Nghiên AI"
+                className="h-5 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
+            <p className="mt-2.5 text-ink-2 leading-relaxed max-w-[44ch]">
               Bản tin hàng hóa phái sinh liên thông MXV. Nội dung do ban biên tập kiểm chứng; dữ
               liệu thị trường đồng bộ theo lịch từ MCP Hội Quán qua lớp snapshot độc lập.
             </p>

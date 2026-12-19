@@ -14,11 +14,19 @@ export function Masthead({ categories, activeSlug }: MastheadProps) {
     <header className="border-b border-rule bg-paper">
       {/* Dòng ấn phẩm trên cùng */}
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule py-2 text-[13px] text-ink-2">
-          <div className="flex items-center gap-3 tabular">
-            <span>{todayLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span>Hàng hóa Phái sinh MXV</span>
+        {/* Dòng ấn phẩm trên cùng + logo đối tác MEXC Foundation × Nghiên AI */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule py-2.5 text-[13px] text-ink-2">
+          <div className="flex flex-wrap items-center gap-3 tabular">
+            <Link href="/" className="inline-flex items-center no-underline" aria-label="MEXC Foundation × Nghiên AI">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logos/mexc-nghienai.png"
+                alt="MEXC Foundation × Nghiên AI"
+                className="h-5 sm:h-6 w-auto object-contain mix-blend-multiply"
+              />
+            </Link>
+            <span className="hidden md:inline text-rule" aria-hidden="true">|</span>
+            <span className="hidden md:inline">{todayLabel}</span>
           </div>
           <div className="flex items-center gap-4">
             <Link href="/thi-truong" className="hover:underline underline-offset-4">

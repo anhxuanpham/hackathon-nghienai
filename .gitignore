@@ -9,9 +9,11 @@ web/out/
 web/build/
 *.tsbuildinfo
 
-# Worker
+# Worker & Vercel
 worker/.wrangler/
 worker/dist/
+.vercel/
+web/.vercel/
 
 # Environment & secrets (NEVER commit secrets or HQT_MCP_URL)
 .env
